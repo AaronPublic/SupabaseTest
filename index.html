@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase Custom Table Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <h2>Register to Custom Table</h2>
+    <form id="registerForm">
+        <input type="email" id="email" placeholder="Email" required><br><br>
+        <button type="submit">Submit Email</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const SUPABASE_URL = "https://xdibiswtsvkpappyuosm.supabase.co";
+        
+
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkaWJpc3d0c3ZrcGFwcHl1b3NtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MjU0OTEsImV4cCI6MjA5NzMwMTQ5MX0.rKWC9hHCQ3L_xlHPkd3h9itsVeMcOct1M-QFl_1C_jU";
+        
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            const email = document.getElementById('email').value;
+            const messageEl = document.getElementById('message');
+
+            messageEl.innerText = "Inserting data...";
+
+            const { data, error } = await supabaseClient
+                .from('mga_users') 
+                .insert([
+                    { email: email } 
+                ]);
+
+            if (error) {
+                messageEl.style.color = "red";
+                messageEl.innerText = "Error: " + error.message;
+            } else {
+                messageEl.style.color = "green";
+                messageEl.innerText = "Success! Email successfully saved to 'mga_users' table.";
+                document.getElementById('registerForm').reset();
+            }
+        });
+    </script>
+</body>
+</html>
